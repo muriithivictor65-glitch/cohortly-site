@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050d2b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Cohortly | CDEV 24YR3 S1</title><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+<div id="gate"><div class="gcard"><img class="glogo" src="logo.jpg" alt="Cohortly, CDEV 24YR3 S1: Learn, Connect, Grow"><p>Class members only. Use your registration number to continue.</p>
+<div class="gtabs"><button id="tin" class="on">Log in</button><button id="tup">Create account</button></div>
+<input id="greg" placeholder="Registration no. e.g. E19/00000/24" autocomplete="username"><input id="gpw" type="password" placeholder="Password" autocomplete="current-password"><input id="gpw2" type="password" placeholder="Confirm password" autocomplete="new-password" hidden>
+<button class="pri" id="gsub">Log in</button><div id="gmsg"></div><div class="hint" style="margin-top:6px">App version 10</div></div></div>
+<div id="warn" hidden style="background:var(--warn);color:#fff;padding:8px 16px;text-align:center">Storage is full or blocked, so your latest change may not be saved.</div>
+<header><div class="brand"><img src="icon-192.png" alt=""><div><h1>Cohortly</h1><p>CDEV 24YR3 S1: course notes, deadlines and resources</p></div></div><button id="out" hidden>Log out</button><button id="inst" hidden style="position:absolute;bottom:10px;left:16px;background:#fff;color:#050d2b;border:0;border-radius:99px;padding:5px 14px;font-weight:700">Install app</button><button id="theme">🌓 Theme</button><div id="who"></div></header>
+<div class="tabs"><button data-t="home" class="on">Home</button><button data-t="notes">Notes</button><button data-t="dead">Deadlines</button><button data-t="res">Library</button><button data-t="rev">Revise</button><button data-t="quiz">Quiz</button><button data-t="exam">Exams</button><button data-t="tt">Timetable</button><button data-t="ask">Ask</button><button data-t="adm">Admin</button></div>
+<div id="alarm" hidden class="remind alarm"></div>
+<div id="remind" hidden class="remind"></div>
+<div class="wrap">
+<section id="p-home"></section>
+<section id="p-notes" hidden class="grid">
+  <aside class="card">
+    <input id="q" placeholder="Search all notes…">
+    <ul class="units" id="units"></ul>
+    <div class="hint">Tap a unit to open it.</div>
+  </aside>
+  <main class="card">
+    <div class="row"><strong id="utitle" style="flex:1 1 auto"></strong><button id="ren">Rename unit</button></div>
+    <div style="margin-top:10px">
+      <input id="nt" placeholder="Note title (e.g. Lecture 1: Introduction)">
+      <select id="ntag" style="margin-top:8px"><option>Lecture</option><option>Reading</option><option>Practical</option><option>Revision</option><option>Assignment</option></select>
+      <textarea id="nb" placeholder="Paste or type your notes here…" style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="pri" id="save">Save note</button><button id="cancel" hidden>Cancel edit</button></div>
+    </div>
+    <div id="list"></div>
+  </main>
+</section>
+<section id="p-dead" hidden class="card"><div class="admnote">&#128274; Only class admins can add deadlines. New ones appear here after the admins publish them.</div>
+  <div class="row"><input id="dt" placeholder="e.g. CAT 1"><select id="du"></select><select id="dty"><option>CAT</option><option>Assignment</option><option>Exam</option><option>Other</option></select><input id="dd" type="date"><button class="pri" id="dadd">Add</button></div>
+  <div class="row" style="margin-top:10px"><input id="dq" placeholder="Search deadlines…"><select id="dfu"></select><select id="dfp"><option value="">All dates</option><option value="up">Upcoming only</option><option value="past">Overdue only</option></select></div><div class="hint" id="dcount"></div><div id="dlist"></div>
+</section>
+<section id="p-rev" hidden></section><section id="p-tt" hidden></section><section id="p-adm" hidden class="card"></section>
+<section id="p-ask" hidden></section><section id="p-quiz" hidden></section><section id="p-exam" hidden></section>
+<section id="p-res" hidden class="card"><div class="admnote">&#128274; Only class admins can add resources. New ones appear here after the admins publish them.</div>
+  <div class="row"><input id="rt" placeholder="Title"><input id="rl" placeholder="Link (https://…)"><select id="rk"><option>Past paper</option><option>Assignment</option><option>Video</option><option>Reading</option></select><select id="ru"></select><button class="pri" id="radd">Add</button></div>
+  <div class="row" style="margin-top:10px"><input id="rq" placeholder="Search resources…"><select id="rfu"></select></div><div id="rchips"></div><div class="hint" id="rcount"></div><div id="rlist"></div>
+</section>
+</div>
+<script src="official.js"></script>
+<script src="notes-data.js"></script>
+<script src="photos.js"></script>
+<script src="access.js"></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+<script src="login.js"></script>
+<script src="pwa.js"></script>
+
+
+
+</body>
+</html>

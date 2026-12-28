@@ -1,0 +1,5 @@
+// Bump VERSION whenever you upload a new version, so phones refresh.
+var VERSION='cdev-v10',FILES=['./','index.html','styles.css','official.js','notes-data.js','photos.js','access.js','app.js','features.js','login.js','pwa.js','manifest.webmanifest','logo.jpg','icon-192.png','icon-512.png'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))}).catch(function(){}));self.skipWaiting()});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==VERSION}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
+self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(fetch(e.request,{cache:'no-cache'}).then(function(r){var c=r.clone();caches.open(VERSION).then(function(ch){ch.put(e.request,c)});return r}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('index.html')})}))});
