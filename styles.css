@@ -120,3 +120,4 @@ header{border-bottom:4px solid var(--hot)}
 .gcard{background:#050d2b;color:#eef2ff;border:1px solid #22306a;--card:#0c1640;--bg:#0a1438;--ink:#eef2ff;--mute:#a3b1da;--line:#2a3a78;--acc:#45b4ff}
 .glogo{display:block;width:100%;max-width:260px;height:auto;margin:-10px auto 8px;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
 @media(max-width:560px){.brand{padding-top:0}}
+.ysel{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.ysel .chip.on{background:#1257d6;color:#fff;border-color:#1257d6}

@@ -5,7 +5,7 @@ function norm(s){return s.toUpperCase().replace(/\s+/g,'')}
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
 function users(){try{return JSON.parse(localStorage.getItem('cdev-users')||'{}')}catch(e){return{}}}
 function msg(t,ok){var m=$('gmsg');m.textContent=t;m.className=ok?'ok':'bad'}
-function unlock(reg,h){document.body.classList.remove('locked');document.body.classList.toggle('admin',AD.indexOf(h)>-1);window.wm&&wm(reg);window.remind&&remind();$('out').hidden=false;$('who').textContent='Signed in: '+reg+' \u00b7 v12';try{localStorage.setItem('cdev-session',reg)}catch(e){}$('gpw').value='';$('gpw2').value=''}
+function unlock(reg,h){document.body.classList.remove('locked');document.body.classList.toggle('admin',AD.indexOf(h)>-1);window.wm&&wm(reg);window.remind&&remind();$('out').hidden=false;$('who').textContent='Signed in: '+reg+' \u00b7 v13';try{localStorage.setItem('cdev-session',reg)}catch(e){}$('gpw').value='';$('gpw2').value=''}
 function setMode(m){mode=m;$('tin').classList.toggle('on',m==='in');$('tup').classList.toggle('on',m==='up');$('gpw2').hidden=(m!=='up');$('gsub').textContent=m==='up'?'Create account':'Log in';$('gpw').autocomplete=m==='up'?'new-password':'current-password';msg('')}
 function bad(t){fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;t+=' Too many tries: wait 30 seconds.'}msg(t)}
 function go(){
